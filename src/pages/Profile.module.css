@@ -9,8 +9,7 @@
     padding: 32px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    color: white;
+    align-items: flex-start;
     margin-bottom: 40px;
 }
 
@@ -18,38 +17,102 @@
     display: flex;
     align-items: center;
     gap: 24px;
+    flex: 1;
+}
+
+.avatarWrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
 }
 
 .avatar {
-    width: 80px;
-    height: 80px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
-    border: 4px solid rgba(255, 255, 255, 0.2);
     object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.userDetails {
+    flex: 1;
 }
 
 .name {
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 700;
-    margin-bottom: 4px;
+    color: white;
+    margin: 0 0 4px 0;
 }
 
 .email {
-    background-color: rgba(255, 255, 255, 0.2);
-    padding: 4px 12px;
-    border-radius: var(--radius-full);
     font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 8px 0;
+}
+
+.detailRow {
+    margin-top: 12px;
+}
+
+.detailItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.detailItem i {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.95);
+    margin-top: 2px;
+}
+
+.detailContent {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detailLabel {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detailValue {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.bio {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+    max-width: 500px;
 }
 
 .editBtn {
-    font-size: 20px;
-    color: white;
-    opacity: 0.8;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: white;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
     transition: var(--transition);
 }
 
 .editBtn:hover {
-    opacity: 1;
+    background-color: var(--bg-secondary);
+    color: var(--primary);
+    border-color: var(--primary);
 }
 
 .section {

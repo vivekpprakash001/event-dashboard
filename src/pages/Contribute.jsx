@@ -102,12 +102,50 @@ const Contribute = () => {
                     ></textarea>
                 </div>
 
-                <div className={styles.inputGroup}>
-                    <label>Upload Photos/Videos</label>
-                    <div className={styles.fileUpload}>
-                        <i className="lni lni-cloud-upload"></i>
-                        <span>Click to upload or drag and drop</span>
-                        <input type="file" multiple accept="image/*,video/*" />
+                <div className={styles.sectionTitle}>Event Images</div>
+                <div className={styles.imageUploadGrid}>
+                    {/* Cover Image (Landscape) */}
+                    <div className={styles.uploadCard}>
+                        <label>Cover Image (Landscape)</label>
+                        <div className={`${styles.fileUpload} ${styles.landscape}`}>
+                            <i className="lni lni-image"></i>
+                            <span>For Event Details Page</span>
+                            <small>Recommended: 1920x1080</small>
+                            <input type="file" accept="image/*" name="coverImage" />
+                        </div>
+                    </div>
+
+                    {/* Tile Cover Image */}
+                    <div className={styles.uploadCard}>
+                        <label>Tile Cover Image</label>
+                        <div className={`${styles.fileUpload} ${styles.tile}`}>
+                            <i className="lni lni-grid-alt"></i>
+                            <span>For Homepage & Catalog</span>
+                            <small>Recommended: 800x600</small>
+                            <input type="file" accept="image/*" name="tileImage" />
+                        </div>
+                    </div>
+
+                    {/* Thumbnail (Square) */}
+                    <div className={styles.uploadCard}>
+                        <label>Thumbnail (Square)</label>
+                        <div className={`${styles.fileUpload} ${styles.square}`}>
+                            <i className="lni lni-crop"></i>
+                            <span>For Lists & Previews</span>
+                            <small>Recommended: 400x400</small>
+                            <input type="file" accept="image/*" name="thumbnail" />
+                        </div>
+                    </div>
+
+                    {/* Gallery Images */}
+                    <div className={styles.uploadCard}>
+                        <label>Gallery Images</label>
+                        <div className={`${styles.fileUpload} ${styles.gallery}`}>
+                            <i className="lni lni-gallery"></i>
+                            <span>Multiple Images</span>
+                            <small>Add event highlights</small>
+                            <input type="file" multiple accept="image/*" name="gallery" />
+                        </div>
                     </div>
                 </div>
 

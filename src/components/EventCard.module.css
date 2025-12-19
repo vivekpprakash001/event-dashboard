@@ -17,6 +17,36 @@
 .imageWrapper {
     height: 180px;
     width: 100%;
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badgeGold {
+    background: linear-gradient(135deg, #FFD700 0%, #FDB931 100%);
+    color: #783f04;
+    border: 1px solid #FDB931;
+}
+
+.badgeSilver {
+    background: linear-gradient(135deg, #E0E0E0 0%, #BDBDBD 100%);
+    color: #424242;
+    border: 1px solid #BDBDBD;
 }
 
 .image {

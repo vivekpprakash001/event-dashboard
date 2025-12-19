@@ -1,0 +1,16 @@
+{
+    "name": "event-dashboard-server",
+    "version": "1.0.0",
+    "description": "Backend for Event Dashboard",
+    "main": "index.js",
+    "type": "module",
+    "scripts": {
+        "start": "node index.js",
+        "seed": "node seed.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^4.18.2",
+        "pg": "^8.11.3"
+    }
+}

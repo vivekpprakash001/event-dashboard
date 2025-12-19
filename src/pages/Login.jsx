@@ -1,28 +1,67 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import styles from './Login.module.css'
 import logo from '../assets/logo.png'
+import { useAuth } from '../contexts/AuthContext'
+import { login as loginAPI } from '../services/api'
 
-const Login = ({ children }) => {
+const Login = () => {
     const [isAnimating, setIsAnimating] = useState(false)
+    const [email, setEmail] = useState('vivek@bshtech.net')
+    const [password, setPassword] = useState('q1w2e3r4')
+    const [error, setError] = useState('')
     const navigate = useNavigate()
+    const { login: setUser, setLoading, user, token } = useAuth()
 
-    const handleLogin = (e) => {
+    // Redirect if already logged in
+    useEffect(() => {
+        if (user && token) {
+            navigate('/home', { replace: true })
+        }
+    }, [user, token, navigate])
+
+    const handleLogin = async (e) => {
         e.preventDefault()
-        setIsAnimating(true)
+        setError('')
+        setLoading(true)
 
-        // Wait for animation to finish before navigating
-        setTimeout(() => {
-            navigate('/')
-        }, 1500) // Match this with CSS transition duration
+        try {
+            console.log('Login attempt with email:', email)
+            // Pass email as username (backend may accept email as username)
+            const responseData = await loginAPI(email, password)
+            console.log('Login API response:', responseData)
+            // Extract token from response (could be token, access_token, etc.)
+            const token = responseData.token || responseData.access_token || responseData.authToken
+            // Extract user data (everything except token)
+            const { token: _, access_token: __, authToken: ___, ...userData } = responseData
+            
+            if (!token) {
+                throw new Error('Token not received from login response')
+            }
+
+            // Ensure email/username is stored in userData
+            const userDataWithEmail = {
+                ...userData,
+                email: userData.email || email,
+                username: userData.username || email
+            }
+
+            setUser(userDataWithEmail, token)
+            setIsAnimating(true)
+
+            // Wait for animation to finish before navigating
+            setTimeout(() => {
+                navigate('/home')
+                setLoading(false)
+            }, 1500) // Match this with CSS transition duration
+        } catch (err) {
+            setError(err.message || 'Login failed. Please try again.')
+            setLoading(false)
+        }
     }
 
     return (
         <div className={styles.wrapper}>
-            {/* Background Content (Dashboard) */}
-            <div className={styles.backgroundContent}>
-                {children}
-            </div>
 
             {/* Login Overlay */}
             <div className={`${styles.container} ${isAnimating ? styles.splitOpen : ''}`}>
@@ -44,11 +83,23 @@ const Login = ({ children }) => {
                         </div>
 
                         <form className={styles.form} onSubmit={handleLogin}>
+                            {error && (
+                                <div className={styles.errorMessage} style={{ color: 'red', marginBottom: '16px', padding: '8px', backgroundColor: '#fee', borderRadius: '4px' }}>
+                                    {error}
+                                </div>
+                            )}
                             <div className={styles.inputGroup}>
                                 <label htmlFor="email">Email Address</label>
                                 <div className={styles.inputWrapper}>
                                     <i className="lni lni-envelope"></i>
-                                    <input type="email" id="email" placeholder="Enter your email" defaultValue="johndoe@example.com" />
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        placeholder="Enter your email" 
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        required
+                                    />
                                 </div>
                             </div>
 
@@ -56,7 +107,14 @@ const Login = ({ children }) => {
                                 <label htmlFor="password">Password</label>
                                 <div className={styles.inputWrapper}>
                                     <i className="lni lni-lock"></i>
-                                    <input type="password" id="password" placeholder="Enter your password" defaultValue="password123" />
+                                    <input 
+                                        type="password" 
+                                        id="password" 
+                                        placeholder="Enter your password" 
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        required
+                                    />
                                 </div>
                             </div>
 
@@ -73,7 +131,7 @@ const Login = ({ children }) => {
                             </button>
                         </form>
 
-                        <div className={styles.divider}>
+                        {/* <div className={styles.divider}>
                             <span>Or continue with</span>
                         </div>
 
@@ -90,7 +148,7 @@ const Login = ({ children }) => {
                                 <i className="lni lni-microsoft"></i>
                                 <span>Microsoft</span>
                             </button>
-                        </div>
+                        </div> */}
 
                         <p className={styles.footer}>
                             Don't have an account? <Link to="/signup">Sign up</Link>

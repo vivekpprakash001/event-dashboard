@@ -43,6 +43,11 @@
     background: rgba(255, 255, 255, 0.4);
 }
 
+.active {
+    color: #EF4444;
+    background: white;
+}
+
 .mainInfo {
     margin-bottom: 48px;
 }
@@ -362,7 +367,112 @@
 .highlights {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.contributorCard {
+    background: white;
+    padding: 24px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-top: 24px;
+}
+
+.contributorCard h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.contributorInfo {
+    display: flex;
+    align-items: center;
     gap: 16px;
+}
+
+.contributorAvatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #E5E7EB;
+}
+
+.contributorInfo h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.contributorInfo p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.contributorFlair {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    color: #D97706;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #FDE68A;
+    position: relative;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.contributorFlair::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    animation: shine 3s infinite;
+}
+
+.contributorStats {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.statItem strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.statItem span {
+    font-size: 12px;
+    color: var(--text-secondary);
 }
 
 .highlightCard {

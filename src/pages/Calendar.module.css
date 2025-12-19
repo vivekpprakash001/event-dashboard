@@ -168,10 +168,11 @@
 }
 
 .eventDot {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background-color: var(--primary);
+    background-color: #EF4444;
+    /* Red color for event indicator */
 }
 
 .noEvents {

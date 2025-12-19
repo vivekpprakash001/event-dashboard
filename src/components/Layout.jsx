@@ -1,7 +1,7 @@
 import React from 'react'
 import Sidebar from './Sidebar'
 import Header from './Header'
-import ChatWidget from './ChatWidget'
+// import ChatWidget from './ChatWidget'
 import styles from './Layout.module.css'
 
 const Layout = ({ children }) => {
@@ -12,7 +12,7 @@ const Layout = ({ children }) => {
                 <Header />
                 {children}
             </main>
-            <ChatWidget />
+            {/* <ChatWidget /> */}
         </div>
     )
 }
