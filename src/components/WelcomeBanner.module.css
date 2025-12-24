@@ -74,3 +74,54 @@
     font-weight: 800;
     font-size: 18px;
 }
+
+@media (max-width: 768px) {
+    .banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .greeting {
+        font-size: 14px;
+    }
+
+    .username {
+        font-size: 24px;
+    }
+
+    .featuredList {
+        width: 100%;
+        overflow-x: auto;
+        gap: 12px;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+
+    .featuredList::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .featuredList::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+    }
+
+    .featuredList::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+    }
+
+    .featuredCard {
+        width: 240px;
+        min-width: 240px;
+        flex-shrink: 0;
+    }
+
+    .moreCount {
+        min-width: 60px;
+        flex-shrink: 0;
+    }
+}

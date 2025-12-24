@@ -93,3 +93,54 @@ button {
 .text-secondary {
   color: var(--text-secondary);
 }
+
+/* Touch-friendly optimizations for mobile */
+@media (max-width: 768px) {
+  /* Ensure minimum touch target sizes (44x44px recommended by Apple/Google) */
+  button,
+  a,
+  input[type="button"],
+  input[type="submit"],
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improve tap targets for interactive elements */
+  .iconBtn,
+  .closeBtn,
+  .navBtn {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Prevent text selection on tap (for better UX) */
+  button,
+  .card,
+  .item {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    tap-highlight-color: rgba(0, 0, 0, 0.1);
+  }
+
+  /* Improve scrolling on mobile */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent zoom on input focus (iOS) */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Better spacing for touch interactions */
+  .card,
+  .item,
+  button {
+    padding: 12px 16px;
+  }
+}

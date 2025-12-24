@@ -82,3 +82,31 @@
     align-items: center;
     gap: 4px;
 }
+
+@media (max-width: 768px) {
+    .imageWrapper {
+        height: 160px;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .title {
+        font-size: 14px;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+    }
+
+    .meta {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .badge {
+        font-size: 9px;
+        padding: 3px 10px;
+    }
+}

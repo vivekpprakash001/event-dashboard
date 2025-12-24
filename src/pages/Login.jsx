@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import styles from './Login.module.css'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo_1.png'
 import { useAuth } from '../contexts/AuthContext'
 import { login as loginAPI } from '../services/api'
 
 const Login = () => {
     const [isAnimating, setIsAnimating] = useState(false)
-    const [email, setEmail] = useState('vivek@bshtech.net')
-    const [password, setPassword] = useState('q1w2e3r4')
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
     const [error, setError] = useState('')
     const navigate = useNavigate()
     const { login: setUser, setLoading, user, token } = useAuth()

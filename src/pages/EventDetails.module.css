@@ -687,3 +687,96 @@
     grid-template-columns: 1fr 1fr;
     gap: 12px;
 }
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .container {
+        padding-bottom: 40px;
+    }
+
+    .hero {
+        height: 250px;
+        margin-bottom: 24px;
+    }
+
+    .heroOverlay {
+        top: 16px;
+        right: 16px;
+        gap: 12px;
+    }
+
+    .iconBtn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .titleSection {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .meta span {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+
+    .bookBtn {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .section {
+        margin-bottom: 32px;
+    }
+
+    .section h2 {
+        font-size: 18px;
+    }
+
+    .galleryGrid {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .galleryThumb,
+    .galleryMore {
+        width: 80px;
+        height: 80px;
+    }
+
+    .highlights {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .similarGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .ticketCard {
+        padding: 20px;
+    }
+
+    .stickySection {
+        position: static;
+    }
+}

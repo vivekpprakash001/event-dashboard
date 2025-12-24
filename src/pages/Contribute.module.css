@@ -191,6 +191,24 @@
     }
 
     .form {
-        padding: 24px;
+        padding: 20px;
+    }
+
+    .inputGroup input,
+    .inputGroup textarea,
+    .inputGroup select {
+        padding: 12px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .submitBtn {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .fileUpload {
+        min-height: 140px;
+        padding: 20px;
     }
 }

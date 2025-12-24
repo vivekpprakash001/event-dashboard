@@ -67,6 +67,9 @@ const Profile = () => {
     return (
         <div className={styles.container}>
             <div className={styles.profileHeader}>
+                <Link to="/profile/edit" className={styles.editBtn}>
+                    <i className="lni lni-pencil"></i>
+                </Link>
                 <div className={styles.userInfo}>
                     <div className={styles.avatarWrapper}>
                         <img
@@ -163,9 +166,6 @@ const Profile = () => {
                         )}
                     </div>
                 </div>
-                <Link to="/profile/edit" className={styles.editBtn}>
-                    <i className="lni lni-pencil"></i>
-                </Link>
             </div>
         </div>
     )

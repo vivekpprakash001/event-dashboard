@@ -2,6 +2,7 @@
     display: flex;
     min-height: 100vh;
     background-color: var(--background);
+    position: relative;
 }
 
 .main {
@@ -10,4 +11,36 @@
     overflow-y: auto;
     max-width: 1400px;
     /* Prevent content from stretching too wide on huge screens */
+}
+
+.backdrop {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .main {
+        padding: 16px;
+        width: 100%;
+    }
+
+    .backdrop {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        animation: fadeIn 0.3s ease;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }

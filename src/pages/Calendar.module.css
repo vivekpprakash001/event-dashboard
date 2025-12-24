@@ -194,3 +194,52 @@
 .noEvents p {
     font-size: 16px;
 }
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        gap: 24px;
+    }
+
+    .calendarSection {
+        padding: 20px;
+    }
+
+    .header {
+        padding: 0;
+        margin-bottom: 24px;
+    }
+
+    .monthName {
+        font-size: 20px;
+    }
+
+    .yearName {
+        font-size: 18px;
+    }
+
+    .grid {
+        gap: 8px;
+    }
+
+    .dateCell {
+        height: 50px;
+        font-size: 16px;
+    }
+
+    .eventListSection {
+        width: 100%;
+    }
+
+    .selectedDateHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .fullDate {
+        font-size: 16px;
+    }
+}

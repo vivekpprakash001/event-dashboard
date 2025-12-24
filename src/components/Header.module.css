@@ -538,3 +538,87 @@
 .viewAll:hover {
     background-color: #F9FAFB;
 }
+
+.menuButton {
+    display: none;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .menuButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-md);
+        border: none;
+        background: var(--primary);
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        transition: var(--transition);
+        flex-shrink: 0;
+    }
+
+    .menuButton:hover {
+        background: #002266;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .leftSection {
+        order: 2;
+        width: 100%;
+    }
+
+    .centerSection {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .rightSection {
+        order: 1;
+    }
+
+    .locationWrapper {
+        width: 100%;
+        margin-right: 0;
+        justify-content: flex-start;
+    }
+
+    .searchWrapper {
+        width: 100%;
+    }
+
+    .searchResults {
+        width: 100%;
+        max-width: 100%;
+        left: 0;
+        right: 0;
+    }
+
+    .notificationsDropdown {
+        width: calc(100vw - 32px);
+        max-width: 380px;
+        right: 0;
+    }
+
+    .profileInfo {
+        display: none;
+    }
+
+    .profile {
+        padding: 4px;
+    }
+
+    .dropdown {
+        right: 0;
+        min-width: 200px;
+    }
+}

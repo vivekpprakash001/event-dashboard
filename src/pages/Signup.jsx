@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import styles from './Login.module.css' // Reusing Login styles for consistency
-import logo from '../assets/logo.png'
+import logo from '../assets/logo_1.png'
 import { register } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
 

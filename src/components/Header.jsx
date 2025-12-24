@@ -71,7 +71,7 @@ const getLocationFromPincode = (pincode) => {
     return pincodeToLocationMap[pincode] || `Pincode: ${pincode}` || 'Select Location'
 }
 
-const Header = () => {
+const Header = ({ onMenuToggle, isMobileMenuOpen }) => {
     const [isDropdownOpen, setIsDropdownOpen] = useState(false)
     const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
     const [isLocationModalOpen, setIsLocationModalOpen] = useState(false)
@@ -311,6 +311,13 @@ const Header = () => {
 
     return (
         <header className={styles.header}>
+            <button 
+                className={styles.menuButton}
+                onClick={onMenuToggle}
+                aria-label="Toggle menu"
+            >
+                <i className={`lni ${isMobileMenuOpen ? 'lni-close' : 'lni-menu'}`}></i>
+            </button>
             <div className={styles.leftSection}>
                 <div className={styles.locationWrapper} onClick={() => setIsLocationModalOpen(true)}>
                     <div className={styles.locationIcon}>
@@ -478,7 +485,6 @@ const Header = () => {
                                         return user?.username || user?.email || 'User'
                                     })()}
                                 </span>
-                                <span className={styles.profileRole}>Explorer</span>
                             </div>
                             <i className={`lni lni-chevron-down ${styles.chevron} ${isDropdownOpen ? styles.chevronOpen : ''}`}></i>
                         </div>

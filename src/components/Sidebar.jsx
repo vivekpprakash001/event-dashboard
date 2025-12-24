@@ -1,15 +1,32 @@
 import React from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import styles from './Sidebar.module.css'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo_1.png'
 import ScheduleCallModal from './ScheduleCallModal'
 
-const Sidebar = () => {
+const Sidebar = ({ isMobileMenuOpen, onClose }) => {
     const [isHomeOpen, setIsHomeOpen] = React.useState(true)
     const [isScheduleModalOpen, setIsScheduleModalOpen] = React.useState(false)
+    const location = useLocation()
+
+    // Close mobile menu when route changes
+    React.useEffect(() => {
+        if (isMobileMenuOpen) {
+            onClose()
+        }
+    }, [location.pathname])
 
     return (
-        <aside className={styles.sidebar}>
+        <aside className={`${styles.sidebar} ${isMobileMenuOpen ? styles.mobileOpen : ''}`}>
+            {isMobileMenuOpen && (
+                <button 
+                    className={styles.closeButton}
+                    onClick={onClose}
+                    aria-label="Close menu"
+                >
+                    <i className="lni lni-close"></i>
+                </button>
+            )}
             <div className={styles.logo}>
                 <img src={logo} alt="Eventify" />
             </div>

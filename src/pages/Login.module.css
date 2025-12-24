@@ -366,6 +366,7 @@
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
+        min-height: 100vh;
     }
 
     .leftPanel {
@@ -373,10 +374,40 @@
     }
 
     .rightPanel {
-        padding: 20px;
+        padding: 24px 20px;
+        width: 100%;
     }
 
     .container.splitOpen .rightPanel {
         transform: translateY(100%);
+    }
+
+    .form {
+        padding: 24px 20px;
+    }
+
+    .form h1 {
+        font-size: 24px;
+    }
+
+    .inputWrapper input {
+        padding: 14px 16px 14px 48px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .inputWrapper i {
+        left: 16px;
+        font-size: 18px;
+    }
+
+    .submitBtn {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
     }
 }
